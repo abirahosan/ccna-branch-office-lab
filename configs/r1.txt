@@ -1,0 +1,59 @@
+! R1 - branch edge router (Cisco 2911 + HWIC-2T)
+! Config as entered in the lab (key lines). Passwords and secret hashes removed.
+!
+hostname r1
+service password-encryption
+no ip domain-lookup
+enable secret <removed>
+banner motd #Authorized access only#
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.10.65 192.168.10.74
+!
+ip dhcp pool sales
+ network 192.168.10.0 255.255.255.192
+ default-router 192.168.10.1
+ dns-server 192.168.10.98
+ip dhcp pool staff
+ network 192.168.10.64 255.255.255.224
+ default-router 192.168.10.65
+ dns-server 192.168.10.98
+!
+interface GigabitEthernet0/0
+ description sales lan
+ ip address 192.168.10.1 255.255.255.192
+ ip nat inside
+ no ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description staff lan
+ ip address 192.168.10.65 255.255.255.224
+ ip nat inside
+ no ip proxy-arp
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description server lan
+ ip address 192.168.10.97 255.255.255.240
+ ip nat inside
+ no ip proxy-arp
+ no shutdown
+!
+interface Serial0/0/0
+ description wan-isp
+ ip address 198.51.100.2 255.255.255.252
+ ip nat outside
+ no shutdown
+!
+ip nat inside source list 1 interface Serial0/0/0 overload
+ip route 0.0.0.0 0.0.0.0 198.51.100.1
+!
+access-list 1 permit 192.168.10.0 0.0.0.255
+!
+line con 0
+ password <removed>
+ login
+ logging synchronous
+!
+end

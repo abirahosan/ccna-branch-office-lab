@@ -1,0 +1,36 @@
+! Project 1 - Branch office | R1 verification outputs (captured 2026-12-12)
+
+r1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     192.168.10.1    YES manual up                    up
+GigabitEthernet0/1     192.168.10.65   YES manual up                    up
+GigabitEthernet0/2     192.168.10.97   YES manual up                    up
+Serial0/0/0            198.51.100.2    YES manual up                    up
+Serial0/0/1            unassigned      YES unset  administratively down down
+Vlan1                  unassigned      YES unset  administratively down down
+
+r1#show ip route
+Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+
+     192.168.10.0/24 is variably subnetted, 6 subnets, 4 masks
+C       192.168.10.0/26 is directly connected, GigabitEthernet0/0
+L       192.168.10.1/32 is directly connected, GigabitEthernet0/0
+C       192.168.10.64/27 is directly connected, GigabitEthernet0/1
+L       192.168.10.65/32 is directly connected, GigabitEthernet0/1
+C       192.168.10.96/28 is directly connected, GigabitEthernet0/2
+L       192.168.10.97/32 is directly connected, GigabitEthernet0/2
+     198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C       198.51.100.0/30 is directly connected, Serial0/0/0
+L       198.51.100.2/32 is directly connected, Serial0/0/0
+S*   0.0.0.0/0 [1/0] via 198.51.100.1
+
+r1#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.10.11    0002.4A1E.AE23           --                     Automatic
+192.168.10.75    000D.BDCC.ED6B           --                     Automatic
+
+r1#show ip nat translations
+Pro  Inside global     Inside local       Outside local      Outside global
+tcp 198.51.100.2:1028  192.168.10.11:1028 203.0.113.2:80     203.0.113.2:80
+
